@@ -1,0 +1,14 @@
+.idea
+*.egg-info
+*.pyc
+.tox
+build
+dist
+.cache
+.eggs
+.python-version
+.venv/*
+.coverage
+__pycache__
+.DS_Store
+.pytest_cache
