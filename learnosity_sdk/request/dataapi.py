@@ -124,9 +124,3 @@ class DataApi(object):
                 request_packet['next'] = data['meta']['next']
             else:
                 data_end = True
-
-            if not data['meta']['status']:
-                raise DataApiException(
-                    'server returned unsuccessful status: ' + res.text)
-            else:
-                yield data
