@@ -7,7 +7,7 @@ from learnosity_sdk.exceptions import DataApiException
 from learnosity_sdk.request import Init
 
 
-class DataApi(object):
+class DataApi():
 
     def request(self, endpoint: str, security_packet: Dict[str, str],
                 secret: str, request_packet:Dict[str, Any] = {}, action: str = 'get') -> Response:
