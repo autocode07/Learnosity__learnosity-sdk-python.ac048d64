@@ -111,8 +111,7 @@ class DataApi(object):
 
             if not res.ok:
                 raise DataApiException(
-                    'server returned HTTP status ' + str(res.status_code)
-                    + ': ' + res.text)
+                    'server returned HTTP status ' + str(res.status_code) + res.text)
 
             try:
                 data = res.json()
