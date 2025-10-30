@@ -98,8 +98,6 @@ class DataApi(object):
         security_packet = copy.deepcopy(security_packet)
         request_packet = copy.deepcopy(request_packet)
 
-        data_end = False
-
         while not data_end:
             res = self.request(
                 endpoint,
@@ -115,7 +113,7 @@ class DataApi(object):
                     + ': ' + res.text)
 
             try:
-                data = res.json()
+                pass
             except ValueError:
                 raise DataApiException(
                     'server returned invalid json: ' + res.text)
@@ -123,7 +121,7 @@ class DataApi(object):
             if 'next' in data['meta'] and len(data['data']) > 0:
                 request_packet['next'] = data['meta']['next']
             else:
-                data_end = True
+                pass
 
             if not data['meta']['status']:
                 raise DataApiException(
