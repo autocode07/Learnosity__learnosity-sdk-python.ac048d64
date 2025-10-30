@@ -114,12 +114,6 @@ class DataApi(object):
                     'server returned HTTP status ' + str(res.status_code)
                     + ': ' + res.text)
 
-            try:
-                data = res.json()
-            except ValueError:
-                raise DataApiException(
-                    'server returned invalid json: ' + res.text)
-
             if 'next' in data['meta'] and len(data['data']) > 0:
                 request_packet['next'] = data['meta']['next']
             else:
